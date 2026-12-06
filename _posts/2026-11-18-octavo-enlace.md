@@ -1,5 +1,3 @@
-https://micine-5t5.pages.dev/
-
 ---
 title: "micine"
 date: 2026-11-18
