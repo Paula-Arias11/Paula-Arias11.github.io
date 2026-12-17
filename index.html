@@ -16,10 +16,13 @@ title: Inicio
   </div>
   <nav class="sidebar-nav">
     <button class="sidebar-item activo" onclick="cambiarApartado('peliculas', this)">
-      Películas y Series
+      🎬 Películas y Series
     </button>
     <button class="sidebar-item" onclick="cambiarApartado('anime', this)">
-      Anime
+      ⛩️ Anime
+    </button>
+    <button class="sidebar-item" onclick="cambiarApartado('videojuegos', this)">
+      🎮 Videojuegos
     </button>
   </nav>
 </aside>
@@ -45,7 +48,7 @@ title: Inicio
 
   <div class="row">
     {% for post in site.posts %}
-      {% unless post.tags contains 'anime' %}
+      {% unless post.tags contains 'anime' or post.tags contains 'videojuegos' %}
         {% assign url_destino = post.link %}
         {% unless url_destino contains 'http://' or url_destino contains 'https://' %}
           {% assign url_destino = url_destino | prepend: 'https://' %}
@@ -133,6 +136,103 @@ title: Inicio
   </div>
 </section>
 
+<!-- VISTA 3: VIDEOJUEGOS (CON 2 SUBAPARTADOS) -->
+<section id="vista-videojuegos" class="recent-posts" style="display: none;">
+
+  <!-- SUBAPARTADO 1: DESCARGA NORMAL -->
+  <div class="section-title mb-4">
+    <h2><span>Descarga normal (Directa)</span></h2>
+  </div>
+
+  <div class="row mb-5">
+    {% for post in site.posts %}
+      {% if post.tags contains 'videojuegos' and post.tags contains 'descarga' %}
+        {% assign url_destino = post.link %}
+        {% unless url_destino contains 'http://' or url_destino contains 'https://' %}
+          {% assign url_destino = url_destino | prepend: 'https://' %}
+        {% endunless %}
+
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm" style="border-radius: 12px; transition: transform 0.2s;">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="h4 mb-0">
+                  <a style="color: #ff69b4 !important; font-family: 'Manufacturing Consent', system-ui !important; font-weight: 400 !important;" href="{{ url_destino }}" target="_blank" rel="noopener noreferrer">
+                    {{ post.title }} ↗
+                  </a>
+                </h3>
+                <small class="text-muted">{{ post.date | date: "%d/%m/%Y" }}</small>
+              </div>
+
+              <div class="card-text mb-3">
+                {{ post.content }}
+              </div>
+
+              <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                <div>
+                  {% for tag in post.tags %}
+                    <span class="badge mr-1">#{{ tag }}</span>
+                  {% endfor %}
+                </div>
+                <a href="{{ url_destino }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success px-3">
+                  Visitar web
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- SUBAPARTADO 2: POR TORRENT -->
+  <div class="section-title mb-4">
+    <h2><span>Descarga por Torrent</span></h2>
+  </div>
+
+  <div class="row">
+    {% for post in site.posts %}
+      {% if post.tags contains 'videojuegos' and post.tags contains 'torrent' %}
+        {% assign url_destino = post.link %}
+        {% unless url_destino contains 'http://' or url_destino contains 'https://' %}
+          {% assign url_destino = url_destino | prepend: 'https://' %}
+        {% endunless %}
+
+        <div class="col-md-6 mb-4">
+          <div class="card h-100 shadow-sm" style="border-radius: 12px; transition: transform 0.2s;">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <h3 class="h4 mb-0">
+                  <a style="color: #ff69b4 !important; font-family: 'Manufacturing Consent', system-ui !important; font-weight: 400 !important;" href="{{ url_destino }}" target="_blank" rel="noopener noreferrer">
+                    {{ post.title }} ↗
+                  </a>
+                </h3>
+                <small class="text-muted">{{ post.date | date: "%d/%m/%Y" }}</small>
+              </div>
+
+              <div class="card-text mb-3">
+                {{ post.content }}
+              </div>
+
+              <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                <div>
+                  {% for tag in post.tags %}
+                    <span class="badge mr-1">#{{ tag }}</span>
+                  {% endfor %}
+                </div>
+                <a href="{{ url_destino }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success px-3">
+                  Visitar web
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+</section>
+
 <script>
   function toggleMenuLateral() {
     document.getElementById('menu-lateral').classList.toggle('abierto');
@@ -140,37 +240,54 @@ title: Inicio
   }
 
   function cambiarApartado(apartado, boton) {
-    // Actualizar botón activo en el menú
     document.querySelectorAll('.sidebar-item').forEach(item => item.classList.remove('activo'));
     boton.classList.add('activo');
 
     const vistaPeliculas = document.getElementById('vista-peliculas');
     const vistaAnime = document.getElementById('vista-anime');
+    const vistaVideojuegos = document.getElementById('vista-videojuegos');
     const tituloBanner = document.getElementById('banner-titulo');
     const descBanner = document.getElementById('banner-descripcion');
 
+    vistaPeliculas.style.display = 'none';
+    vistaAnime.style.display = 'none';
+    vistaVideojuegos.style.display = 'none';
+
     if (apartado === 'anime') {
-      vistaPeliculas.style.display = 'none';
       vistaAnime.style.display = 'block';
       tituloBanner.textContent = 'Enlaces para ver Anime';
       descBanner.textContent = 'Las mejores páginas para ver anime subtitulado y doblado en alta calidad';
+    } else if (apartado === 'videojuegos') {
+      vistaVideojuegos.style.display = 'block';
+      tituloBanner.textContent = 'Enlaces de Videojuegos';
+      descBanner.textContent = 'Páginas organizadas para descarga directa y por torrent';
     } else {
-      vistaAnime.style.display = 'none';
       vistaPeliculas.style.display = 'block';
       tituloBanner.textContent = '{{ site.title }}';
       descBanner.textContent = '{{ site.description }}';
     }
 
-    // Cerrar el desplegable automáticamente tras elegir
     toggleMenuLateral();
   }
 </script>
+
 <style>
-  /* 1. Importar fuente moderna desde Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
-  /* 2. Aplicarla a textos y forzar peso 400 en todos los títulos */
+  @import url('https://fonts.googleapis.com/css2?family=Manufacturing+Consent&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap');
+
+  html, body, .site-content, .container, .main-content {
+    background-color: #121216 !important;
+  }
+
+  header.navbar, .navbar, .mediumnavigation {
+    display: none !important;
+  }
+
+  body, .site-content {
+    padding-top: 20px !important;
+    margin-top: 0 !important;
+  }
+
   body, .site-content, .main-content,
   h1, h2, h3, h4, h5, h6,
   .display-1, .display-2, .display-3, .display-4,
@@ -181,20 +298,8 @@ title: Inicio
     font-weight: 400 !important;
   }
 
-  /* 3. Barra superior (Navbar) en modo oscuro */
-  .navbar, .mediumnavigation {
-    background-color: #18181f !important;
-    border-bottom: 1px solid #2d2638 !important;
-  }
-
-  .navbar-brand, .nav-link, .follow-label {
-    color: #ff69b4 !important; /* Rosa vibrante */
-  }
-
-  /* 4. Títulos y enlaces en color rosa */
   h1, h2, h3, h4, .section-title h2 span {
-    color: #ff69b4 !important; /* Rosa chicle / vibrante */
-    font-family: 'Poppins', sans-serif !important;
+    color: #ff69b4 !important;
   }
 
   .section-title {
@@ -210,7 +315,6 @@ title: Inicio
     text-decoration: none;
   }
 
-  /* 5. Tarjetas en modo oscuro */
   .card {
     background-color: #1c1c24 !important;
     border: 1px solid #33273d !important;
@@ -222,19 +326,29 @@ title: Inicio
     border-color: #ff69b4 !important;
   }
 
-  .card-title a {
+  .card h3 a,
+  .card h3 a:visited,
+  .card .text-dark {
     color: #ff69b4 !important;
+    font-family: 'Manufacturing Consent', system-ui !important;
+    font-weight: 400 !important;
+  }
+
+  .card h3 a:hover {
+    color: #ffb3d9 !important;
   }
 
   .card-text, .card-text p {
-    color: #f3d1df !important; /* Rosa muy claro para que se lea cómodo */
+    color: #f3d1df !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.95rem !important;
+    line-height: 1.5 !important;
   }
 
   .border-top {
     border-top: 1px solid #2e2636 !important;
   }
 
-  /* 6. Etiquetas (#tags) y botón "Visitar web" en rosa */
   .badge {
     background-color: #2b1d2e !important;
     color: #ff85c1 !important;
@@ -252,58 +366,18 @@ title: Inicio
     border-color: #e60073 !important;
   }
 
-  /* 7. Pie de página (Footer) oscuro */
   .footer {
     background-color: #121216 !important;
     border-top: 1px solid #2d2638 !important;
     color: #d49bb2 !important;
   }
 
-  .card h3 a,
-  .card h3 a:visited,
-  .card .text-dark {
-    color: #ff69b4 !important;
-    font-family: 'Manufacturing Consent', system-ui !important;
-    font-weight: 400 !important;
-  }
-
-  .card h3 a:hover {
-    color: #ffb3d9 !important;
-  }
-
-  /* Ocultar toda la barra de navegación superior */
-  .navbar, .mediumnavigation {
-    display: none !important;
-  }
-
-  /* 2. Añade esto justo antes de cerrar para que solo las descripciones usen Poppins */
-  .card-text, .card-text p {
-    font-family: 'Poppins', sans-serif !important;
-    font-size: 0.95rem !important;
-    line-height: 1.5 !important;
-  }
-
-  .btn-filtro {
-    background-color: #1c1c24 !important;
-    color: #ff85c1 !important;
-    border: 1px solid #ff69b4 !important;
-    margin-left: 6px;
-    border-radius: 20px;
-    padding: 4px 14px;
-    transition: all 0.2s;
-  }
-
-  .btn-filtro:hover, .btn-filtro.activo {
-    background-color: #ff4da6 !important;
-    color: #ffffff !important;
-  }
-
   /* Botón flotante arriba a la izquierda */
   #btn-menu-lateral {
     position: fixed;
-    top: 18px;
-    left: 18px;
-    z-index: 1050;
+    top: 20px !important;
+    left: 20px !important;
+    z-index: 99999 !important;
     background-color: #1c1c24;
     color: #ff69b4;
     border: 1px solid #ff69b4;
@@ -330,7 +404,7 @@ title: Inicio
     height: 100vh;
     background-color: #16161d;
     border-right: 1px solid #33273d;
-    z-index: 1100;
+    z-index: 100000;
     padding: 24px 18px;
     transition: left 0.3s ease;
     box-shadow: 6px 0 25px rgba(0, 0, 0, 0.7);
@@ -387,37 +461,15 @@ title: Inicio
     font-weight: 600;
   }
 
-  /* Fondo difuminado al abrir el menú */
   #overlay-menu {
     display: none;
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.6);
-    z-index: 1080;
+    z-index: 99998;
   }
 
   #overlay-menu.activo {
     display: block;
-  }
-
-  /* Ocultar por completo la barra blanca superior del tema y su espacio reservado */
-  header.navbar, .navbar, .mediumnavigation {
-    display: none !important;
-  }
-
-  body, .site-content {
-    padding-top: 20px !important;
-    margin-top: 0 !important;
-  }
-
-  /* Asegurar que el botón de Apartados esté siempre por encima de todo */
-  #btn-menu-lateral {
-    top: 20px !important;
-    left: 20px !important;
-    z-index: 99999 !important;
-  }
-
-  html, body, .site-content, .container, .main-content {
-    background-color: #121216 !important;
   }
 </style>
